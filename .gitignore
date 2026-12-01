@@ -1,0 +1,11 @@
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backend/data/
+mock/data/
+frontend/node_modules/
+frontend/dist/
+public/
+node_modules/
+.DS_Store

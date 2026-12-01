@@ -1,0 +1,13 @@
+{
+  "name": "ai-ticket",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "api": "node backend/src/server.mjs",
+    "mock": "node mock/server.mjs",
+    "test": "node --test backend/test/*.test.mjs",
+    "check": "node --check backend/src/server.mjs && node --check mock/server.mjs"
+  }
+}

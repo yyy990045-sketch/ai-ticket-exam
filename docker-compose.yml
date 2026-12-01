@@ -1,0 +1,39 @@
+services:
+  api:
+    build: .
+    container_name: ai-ticket-api
+    environment:
+      PORT: 4318
+      DB_PATH: /app/data/ai-ticket.sqlite
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-http://host.docker.internal:11434/v1}
+      MODEL_API_KEY: ${MODEL_API_KEY:-ollama}
+      MODEL_NAME: ${MODEL_NAME:-qwen3:14b}
+      MODEL_TIMEOUT_MS: ${MODEL_TIMEOUT_MS:-60000}
+      NOTIFY_TIMEOUT_MS: ${NOTIFY_TIMEOUT_MS:-8000}
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-http://feishu-mock:9000/webhook}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "4318:4318"
+    volumes:
+      - ticket-data:/app/data
+    depends_on:
+      - feishu-mock
+
+  feishu-mock:
+    image: node:24-bookworm-slim
+    container_name: ai-ticket-feishu-mock
+    working_dir: /app
+    command: node /app/mock/server.mjs
+    environment:
+      MOCK_PORT: 9000
+      MOCK_DB_PATH: /app/data/mock.sqlite
+    volumes:
+      - ./mock:/app/mock:ro
+      - mock-data:/app/data
+    ports:
+      - "9000:9000"
+
+volumes:
+  ticket-data:
+  mock-data:
